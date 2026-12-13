@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Vedligeholdelse · BNDR Project</title>
+  <link rel="icon" href="/logos/bndr.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="/" class="brand"><img src="/logos/bndr.svg" alt="" width="36" height="36" /><span>BNDR <em>Vedligeholdelse</em></span></a>
+      <button type="button" id="logout" class="btn ghost" hidden>Log ud</button>
+    </div>
+  </header>
+
+  <main class="wrap admin">
+    <form id="login" class="panel login" autocomplete="on">
+      <h1>Log ind</h1>
+      <p class="muted">Kun til dig, der vedligeholder siden.</p>
+      <input type="text" name="username" value="bndr-admin" autocomplete="username" hidden />
+      <label class="field"><span>Adgangskode</span><input type="password" id="pw" autocomplete="current-password" required /></label>
+      <p class="msg err" id="login-msg" hidden></p>
+      <button class="btn dark">Log ind</button>
+    </form>
+
+    <div id="editor" hidden>
+      <div class="bar">
+        <p class="muted small" id="status">Ingen ændringer</p>
+        <div class="row">
+          <a href="/" target="_blank" class="btn ghost">Se siden ↗</a>
+          <button type="button" id="save" class="btn dark">Gem og udgiv</button>
+        </div>
+      </div>
+      <p class="msg" id="msg" hidden></p>
+
+      <section class="panel">
+        <h2>Forsiden</h2>
+        <div class="two">
+          <label class="field"><span>Overskrift (dansk)</span><textarea rows="2" data-site="tagline.da"></textarea></label>
+          <label class="field"><span>Headline (English)</span><textarea rows="2" data-site="tagline.en"></textarea></label>
+          <label class="field"><span>Introtekst (dansk)</span><textarea rows="4" data-site="intro.da"></textarea></label>
+          <label class="field"><span>Intro text (English)</span><textarea rows="4" data-site="intro.en"></textarea></label>
+        </div>
+        <label class="field"><span>Kontakt-e-mail (valgfri, vises nederst)</span><input type="email" data-site="contactEmail" placeholder="navn@domæne.dk" /></label>
+      </section>
+
+      <div class="bar">
+        <h2>Projekter</h2>
+        <button type="button" id="add" class="btn ghost">+ Nyt projekt</button>
+      </div>
+      <div id="projects"></div>
+    </div>
+  </main>
+
+  <template id="tpl">
+    <details class="panel project">
+      <summary>
+        <img class="thumb" alt="" />
+        <span class="p-name"></span>
+        <span class="chips"></span>
+      </summary>
+      <div class="p-body">
+        <div class="two">
+          <label class="field"><span>Navn</span><input data-k="name" /></label>
+          <label class="field"><span>Farve</span><span class="row"><input type="color" data-k="color" /><span class="muted small">Bruges til kortets accentfarve</span></span></label>
+        </div>
+        <div class="field">
+          <span>Logo</span>
+          <div class="row">
+            <img class="logo-preview" alt="" />
+            <label class="btn ghost file">Upload billede<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /></label>
+            <button type="button" class="btn ghost" data-act="nologo">Fjern logo</button>
+          </div>
+          <span class="muted small">Kvadratisk billede, fx 512 × 512 px, højst 2 MB.</span>
+        </div>
+        <div class="two">
+          <label class="field"><span>Status (dansk)</span><input data-k="status.da" placeholder="Fx Ude nu, Under udvikling" /></label>
+          <label class="field"><span>Status (English)</span><input data-k="status.en" placeholder="E.g. Out now, In development" /></label>
+          <label class="field"><span>Beskrivelse (dansk)</span><textarea rows="4" data-k="description.da"></textarea></label>
+          <label class="field"><span>Description (English)</span><textarea rows="4" data-k="description.en"></textarea></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>App Store-link</span><input type="url" data-k="appStore" placeholder="https://apps.apple.com/…" /></label>
+          <label class="field"><span>Google Play-link</span><input type="url" data-k="googlePlay" placeholder="https://play.google.com/…" /></label>
+          <label class="field"><span>Webside-link (valgfri)</span><input type="url" data-k="website" placeholder="https://…" /></label>
+          <label class="field"><span>Udgivelsesdato (valgfri)</span><input type="date" data-k="releaseDate" /></label>
+          <label class="field"><span>Tekst over datoen (dansk)</span><input data-k="releaseNote.da" placeholder="Foreløbig udgivelsesdato" /></label>
+          <label class="field"><span>Text above date (English)</span><input data-k="releaseNote.en" placeholder="Provisional release date" /></label>
+        </div>
+        <div class="field">
+          <span>YouTube og sociale medier</span>
+          <div class="socials-edit"></div>
+          <div><button type="button" class="btn ghost" data-act="addsocial">+ Tilføj link</button></div>
+          <span class="muted small">Vises som små ikonknapper på projektets kort. Rækkefølgen her er rækkefølgen på siden.</span>
+        </div>
+        <div class="row wrap-row">
+          <label class="check"><input type="checkbox" data-k="visible" /> Synlig på siden</label>
+          <label class="check"><input type="checkbox" data-k="featured" /> Hovedprojekt (stort kort)</label>
+        </div>
+        <div class="row wrap-row between">
+          <div class="row">
+            <button type="button" class="btn ghost" data-act="up">↑ Op</button>
+            <button type="button" class="btn ghost" data-act="down">↓ Ned</button>
+          </div>
+          <button type="button" class="btn ghost danger" data-act="delete">Slet projekt</button>
+        </div>
+      </div>
+    </details>
+  </template>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

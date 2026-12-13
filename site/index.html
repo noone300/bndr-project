@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BNDR Project</title>
+  <meta name="description" content="BNDR Project – apps og spil af Mikkel Bender. Apps and games by Mikkel Bender." />
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/logos/bndr.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/logos/bndr.svg" />
+  <meta property="og:title" content="BNDR Project" />
+  <meta property="og:description" content="Apps og spil · Apps and games" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="/" class="brand" aria-label="BNDR Project">
+        <img src="/logos/bndr.svg" alt="" width="36" height="36" />
+        <span>BNDR <em>Project</em></span>
+      </a>
+      <div class="lang" role="group" aria-label="Sprog / Language">
+        <button type="button" data-lang="da" aria-pressed="true">DA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <p class="eyebrow" data-i18n="eyebrow">Apps · Spil · Idéer</p>
+      <h1 id="tagline">Apps og spil, som jeg bygger i min fritid.</h1>
+      <p class="intro" id="intro"></p>
+    </section>
+
+    <section class="wrap" aria-labelledby="h-featured">
+      <h2 class="label" id="h-featured" data-i18n="featured">Hovedprojekter</h2>
+      <div id="featured" class="featured"></div>
+    </section>
+
+    <section class="wrap" id="other-wrap" aria-labelledby="h-other" hidden>
+      <h2 class="label" id="h-other" data-i18n="other">Andre projekter</h2>
+      <div id="other" class="other"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> BNDR Project · Mikkel Bender</span>
+      <a id="contact" hidden></a>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

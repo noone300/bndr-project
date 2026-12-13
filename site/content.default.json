@@ -1,0 +1,69 @@
+{
+  "site": {
+    "tagline": {
+      "da": "Apps og spil, som jeg bygger i min fritid.",
+      "en": "Apps and games I build in my spare time."
+    },
+    "intro": {
+      "da": "BNDR Project er mit lille værksted på nettet. Her samler jeg de projekter, jeg arbejder på: mobilapps, et agentspil og andre idéer undervejs.",
+      "en": "BNDR Project is my small workshop on the web. This is where I collect the things I'm working on: mobile apps, a spy game and other ideas along the way."
+    },
+    "contactEmail": ""
+  },
+  "projects": [
+    {
+      "id": "dagens-mission",
+      "name": "Dagens Mission",
+      "logo": "/logos/dagens-mission.svg",
+      "color": "#e8582f",
+      "featured": true,
+      "visible": true,
+      "status": { "da": "Ude nu på iPhone", "en": "Out now on iPhone" },
+      "description": {
+        "da": "Knæk en ny kode hver dag. Løs dagens mission, hold din stime i live, og stig i rang. Dagens Mission er den første app fra BNDR Project og er ude nu i App Store. Android-versionen er på vej til Google Play.",
+        "en": "Crack a new code every day. Solve the daily mission, keep your streak alive and climb the ranks. Dagens Mission is the first app from BNDR Project and is out now on the App Store. The Android version is on its way to Google Play."
+      },
+      "appStore": "",
+      "googlePlay": "",
+      "website": "https://dagens-mission.netlify.app",
+      "releaseDate": "",
+      "releaseNote": { "da": "", "en": "" }
+    },
+    {
+      "id": "codename",
+      "name": "Codename",
+      "logo": "/logos/codename.svg",
+      "color": "#c8333f",
+      "featured": true,
+      "visible": true,
+      "status": { "da": "Under udvikling", "en": "In development" },
+      "description": {
+        "da": "Et agentspil, der foregår både på mobilen og i den virkelige verden. Spillerne er agenter i hver deres fraktion, løser missioner og finder fysiske agent-tokens i byen.",
+        "en": "A spy game played both on your phone and in the real world. Players are agents in rival factions, completing missions and finding physical agent tokens around town."
+      },
+      "appStore": "",
+      "googlePlay": "",
+      "website": "",
+      "releaseDate": "2027-05-01",
+      "releaseNote": { "da": "Foreløbig udgivelsesdato", "en": "Provisional release date" }
+    },
+    {
+      "id": "pibeklubben",
+      "name": "Pibeklubben",
+      "logo": "",
+      "color": "#8a5a2b",
+      "featured": false,
+      "visible": true,
+      "status": { "da": "I gang", "en": "In progress" },
+      "description": {
+        "da": "En webside til en forening med medlemslogin og tilmelding til fælles frokoster.",
+        "en": "A website for a club, with member login and sign-up for shared lunches."
+      },
+      "appStore": "",
+      "googlePlay": "",
+      "website": "",
+      "releaseDate": "",
+      "releaseNote": { "da": "", "en": "" }
+    }
+  ]
+}

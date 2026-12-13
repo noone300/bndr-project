@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121316">
+<link rel="icon" href="/logos/filmsamling.svg" type="image/svg+xml">
+<title>Filmsamling – BNDR Project</title>
+<meta name="description" content="Filmsamling: en selvhostet app til en fysisk filmsamling på 721 film, bygget af Mikkel Bender.">
+<meta property="og:title" content="Filmsamling – BNDR Project">
+<meta property="og:description" content="Selvhostet app til min fysiske filmsamling: stregkodescanning, lister, priser og 4K-radar.">
+<style>
+  :root { --bg:#121316; --card:#1b1d22; --line:#2b2e36; --text:#eceef3; --dim:#9aa1b1; --accent:#e8b04a; --blue:#2b5fd9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  header.top a { color:var(--text); text-decoration:none; display:flex; align-items:center; gap:10px; font-weight:600; }
+  header.top img { height:28px; }
+  .hero { padding:48px 0 32px; }
+  .eyebrow { color:var(--accent); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:clamp(34px,6vw,52px); line-height:1.1; margin:8px 0 14px; }
+  .lead { font-size:20px; color:var(--dim); max-width:640px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .tag { border:1px solid var(--line); border-radius:99px; padding:4px 12px; font-size:14px; color:var(--dim); }
+  .tag.on { border-color:var(--accent); color:var(--accent); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:32px 0 8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .stat b { display:block; font-size:28px; }
+  .stat span { color:var(--dim); font-size:14px; }
+  h2 { font-size:26px; margin:56px 0 8px; }
+  .sub { color:var(--dim); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--dim); font-size:15.5px; }
+  .card .ic { font-size:22px; margin-bottom:6px; }
+  .arch { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .arch svg { width:100%; height:auto; display:block; }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; }
+  td { padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { color:var(--dim); width:34%; }
+  .steps { counter-reset:s; list-style:none; padding:0; margin:0; }
+  .steps li { counter-increment:s; position:relative; padding:0 0 18px 44px; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%;
+    background:var(--accent); color:#1a1406; font-weight:700; display:grid; place-items:center; font-size:15px; }
+  .steps b { display:block; }
+  .steps span { color:var(--dim); font-size:15.5px; }
+  footer { border-top:1px solid var(--line); margin-top:64px; padding:24px 0 40px; color:var(--dim); font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } .stats { grid-template-columns:repeat(2,1fr); } body { font-size:16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/"><img src="/logos/bndr.svg" alt="">BNDR Project</a>
+    <a href="/" style="font-weight:400;color:var(--dim)">← Alle projekter</a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Hjemmeprojekt · December 2026</div>
+    <h1>🎬 Filmsamling</h1>
+    <p class="lead">En selvhostet app til min fysiske filmsamling. Den kører på min egen NAS, bruges fra telefonen og svarer i butikken på det vigtigste spørgsmål: <em>har jeg den allerede?</em></p>
+    <div class="tags"><span class="tag on">I brug</span><span class="tag">Web-app til mobil</span><span class="tag">Synology NAS</span><span class="tag">Python · SQLite</span><span class="tag">Bygget med Claude</span></div>
+    <div class="stats">
+      <div class="stat"><b>721</b><span>film i samlingen</span></div>
+      <div class="stat"><b>213</b><span>i 4K UHD</span></div>
+      <div class="stat"><b>29</b><span>bokse med 142 film</span></div>
+      <div class="stat"><b>129</b><span>fra specialudgivere som Arrow og Criterion</span></div>
+    </div>
+  </section>
+
+  <h2>Hvad den kan</h2>
+  <p class="sub">Alt er lavet til telefonen og samlet i fem faner.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🔍</div><h3>Har jeg den?</h3><p>Scan stregkoden i butikken med kameraet. Appen svarer, om filmen er i samlingen, ligger i en boks, er bestilt, står på ønskelisten eller er solgt.</p></div>
+    <div class="card"><div class="ic">🎞️</div><h3>Hele samlingen</h3><p>Covers, instruktør, top 10 skuespillere, beskrivelse og IMDb-link. Filtrer på format, genre, udgiver, set/ikke set og hyldeplacering. Forkerte match rettes ved at vælge den rigtige film, og coveret kan skiftes til et foto af mit eget eksemplar.</p></div>
+    <div class="card"><div class="ic">📦</div><h3>Indhold i bokse</h3><p>142 film i 29 samleæsker er registreret enkeltvis med beskrivelse, instruktør og skuespillere. Søgningen finder Aliens i Alien-boksen, og hver film kan markeres som set – fx 3 af 25 i Zatoichi-boksen.</p></div>
+    <div class="card"><div class="ic">🏷️</div><h3>Udgivere og specialudgaver</h3><p>Filtrer på udgiver, og se hurtigt hvad der er fra Arrow, Criterion, Vinegar Syndrome og andre specialudgivere – 129 film i dag. Udgiverlisten og logoer vedligeholdes i appen.</p></div>
+    <div class="card"><div class="ic">📍</div><h3>Hyldekort</h3><p>Scan filmene på en hylde én efter én, og appen husker, hvor hver film står.</p></div>
+    <div class="card"><div class="ic">⭐</div><h3>Ønsker og bestillinger</h3><p>Ønskeliste med maks-pris og de billigste tilbud online. Bestillinger med leverandør, levering og forsinkelser.</p></div>
+    <div class="card"><div class="ic">⬆️</div><h3>Opgraderingsliste og 4K-radar</h3><p>Viser film, jeg kun har på DVD eller Blu-ray. En ugentlig radar leder efter nye 4K-udgaver og sender besked til telefonen.</p></div>
+    <div class="card"><div class="ic">💰</div><h3>Salg og værdi</h3><p>Sæt film til salg med prisforslag ud fra format, label og stand, se eBay-priser, og kopiér en færdig salgsliste. Samlingens værdi kan eksporteres til forsikringen.</p></div>
+    <div class="card"><div class="ic">✨</div><h3>Hvad er du i humør til?</h3><p>Skriv fx “noget mørkt og japansk under to timer”, og AI vælger tre film fra min egen samling med en begrundelse.</p></div>
+  </div>
+
+  <h2>Sådan er den bygget</h2>
+  <p class="sub">Én lille container på NAS'en. Telefonen kommer kun ind via et privat netværk.</p>
+  <div class="arch">
+    <svg viewBox="0 0 760 330" role="img" aria-label="Telefonen når appen via et privat netværk; appen henter data fra fire tjenester" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="13">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7180"/></marker></defs>
+      <g fill="none" stroke="#6b7180" stroke-width="1.25">
+        <path d="M164 170H260" marker-end="url(#a)"/><path d="M400 128V144" marker-end="url(#a)"/><path d="M400 216V200" marker-end="url(#a)"/>
+        <path d="M540 56H580" marker-end="url(#a)"/><path d="M540 128H580" marker-end="url(#a)"/><path d="M540 200H580" marker-end="url(#a)"/><path d="M540 272H580" marker-end="url(#a)"/>
+      </g>
+      <text x="212" y="148" text-anchor="middle" fill="#9aa1b1" font-size="11.5"><tspan x="212">Tailscale</tspan><tspan x="212" dy="14">https</tspan></text>
+      <rect x="24" y="142" width="140" height="56" rx="8" fill="none" stroke="#6b7180"/><text x="94" y="166" text-anchor="middle" fill="#eceef3" font-weight="600">Telefon</text><text x="94" y="182" text-anchor="middle" fill="#9aa1b1" font-size="11.5">app på hjemmeskærm</text>
+      <rect x="260" y="40" width="280" height="248" rx="8" fill="#22252c" stroke="#6b7180"/><text x="400" y="62" text-anchor="middle" fill="#eceef3" font-weight="600">Synology NAS · Docker</text>
+      <rect x="276" y="72" width="248" height="56" rx="8" fill="rgba(232,176,74,.12)" stroke="#e8b04a" stroke-width="2"/><text x="400" y="96" text-anchor="middle" fill="#eceef3" font-weight="600">Python/Flask-app</text><text x="400" y="112" text-anchor="middle" fill="#9aa1b1" font-size="11.5">mobilside, API, import, priser</text>
+      <rect x="276" y="144" width="248" height="56" rx="8" fill="none" stroke="#6b7180"/><text x="400" y="168" text-anchor="middle" fill="#eceef3" font-weight="600">SQLite-database</text><text x="400" y="184" text-anchor="middle" fill="#9aa1b1" font-size="11.5">film, bokse, lister</text>
+      <rect x="276" y="216" width="248" height="56" rx="8" fill="none" stroke="#6b7180"/><text x="400" y="240" text-anchor="middle" fill="#eceef3" font-weight="600">Ugentlig opdatering</text><text x="400" y="256" text-anchor="middle" fill="#9aa1b1" font-size="11.5">priser og 4K-radar</text>
+      <rect x="580" y="28" width="156" height="56" rx="8" fill="none" stroke="#6b7180"/><text x="658" y="52" text-anchor="middle" fill="#eceef3" font-weight="600">TMDB</text><text x="658" y="68" text-anchor="middle" fill="#9aa1b1" font-size="11.5">filminfo og covers</text>
+      <rect x="580" y="100" width="156" height="56" rx="8" fill="none" stroke="#6b7180"/><text x="658" y="124" text-anchor="middle" fill="#eceef3" font-weight="600">eBay</text><text x="658" y="140" text-anchor="middle" fill="#9aa1b1" font-size="11.5">priser og 4K-radar</text>
+      <rect x="580" y="172" width="156" height="56" rx="8" fill="none" stroke="#6b7180"/><text x="658" y="196" text-anchor="middle" fill="#eceef3" font-weight="600">Anthropic</text><text x="658" y="212" text-anchor="middle" fill="#9aa1b1" font-size="11.5">AI til humør-søgning</text>
+      <rect x="580" y="244" width="156" height="56" rx="8" fill="none" stroke="#6b7180"/><text x="658" y="268" text-anchor="middle" fill="#eceef3" font-weight="600">ntfy</text><text x="658" y="284" text-anchor="middle" fill="#9aa1b1" font-size="11.5">besked til telefonen</text>
+    </svg>
+  </div>
+
+  <h2>Teknik</h2>
+  <table>
+    <tr><td>Server</td><td>Python 3.12 med Flask, kørt i Docker via Synology Container Manager</td></tr>
+    <tr><td>Database</td><td>SQLite – én fil, nem at tage backup af</td></tr>
+    <tr><td>Mobilside</td><td>Ren HTML, CSS og JavaScript, gemt som app på hjemmeskærmen</td></tr>
+    <tr><td>Stregkoder</td><td>ZXing i browseren: livekamera via https, ellers et foto</td></tr>
+    <tr><td>Adgang udefra</td><td>Tailscale med https – ingen åbne porte i routeren</td></tr>
+    <tr><td>Data udefra</td><td>TMDB (filminfo), eBay Browse API (priser), Claude (humør-søgning), ntfy (notifikationer)</td></tr>
+    <tr><td>Navne og tekster</td><td>Originaltitler (asiatiske film på engelsk), latinske navne på instruktører og skuespillere, engelsk beskrivelse hvis dansk mangler</td></tr>
+    <tr><td>Strøm</td><td>NAS'en er slukket om natten; opdateringer kører én gang om ugen i dagtimerne</td></tr>
+  </table>
+
+  <h2>Fra gammel katalog til egen app</h2>
+  <p class="sub">Samlingen blev flyttet fra My Movies på én aften.</p>
+  <ol class="steps">
+    <li><b>Import fra My Movies</b><span>726 titler med stregkoder blev læst ud af en PDF-udskrift og renset for dubletter.</span></li>
+    <li><b>Formater fra Blu-ray.com</b><span>En eksport gav 4K, Blu-ray, 3D, SteelBook og label på 447 film, matchet på stregkode. Resten er DVD.</span></li>
+    <li><b>Detaljer fra TMDB</b><span>Covers, instruktør, skuespillere og beskrivelser blev hentet automatisk. Titlerne vises på originalsproget, asiatiske film på engelsk.</span></li>
+    <li><b>Bokse og hylder</b><span>Indholdet i 29 bokse blev registreret med fuld info pr. film, og hyldepladser scannes ind løbende.</span></li>
+    <li><b>Finpudsning dagen efter</b><span>Udgivere med logoer, valg af det rigtige match i stedet for gæt, egne covers, latinske navne på japanske instruktører og skuespillere, bekræftelse før sletning og hurtigere udfyldning med forslag.</span></li>
+  </ol>
+
+  <footer><span>© BNDR Project · Mikkel Bender</span><a href="/">← Tilbage til alle projekter</a></footer>
+</div>
+</body>
+</html>

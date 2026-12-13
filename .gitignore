@@ -1,0 +1,6 @@
+node_modules
+.netlify
+_to_delete
+.DS_Store
+*.command
+.env

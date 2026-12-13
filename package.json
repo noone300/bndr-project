@@ -1,0 +1,9 @@
+{
+  "name": "bndr-project",
+  "private": true,
+  "type": "module",
+  "description": "BNDR Project – Mikkel Benders projektside",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
